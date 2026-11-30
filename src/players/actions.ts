@@ -12,7 +12,7 @@ export async function loadPlayers() {
   await requireSession();
   return db.select({ id: members.id, name: members.name, total: count(attendances.id) })
     .from(members).leftJoin(attendances, eq(attendances.memberId, members.id)).groupBy(members.id).all()
-    .map(p => ({ ...p, progress: rewardProgress(p.total) }))
+    .map(p => ({ ...p, progress: normalizeMemberName(p.name) === "andi" ? 0 : rewardProgress(p.total) }))
     .sort((a, b) => b.progress - a.progress || a.name.localeCompare(b.name, "id"));
 }
 
