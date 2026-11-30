@@ -1,8 +1,9 @@
 services:
   app:
     build: .
+    restart: unless-stopped
     ports:
-      - "${PORT:-3000}:3000"
+      - "127.0.0.1:${PORT:-3000}:3000"
     environment:
       SOTKI_ACCESS_CODE: ${SOTKI_ACCESS_CODE:?Set SOTKI_ACCESS_CODE in .env}
       TZ: Asia/Jakarta
